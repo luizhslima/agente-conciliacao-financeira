@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: recon-api
+  threads:
+    virtual:
+      enabled: true
+  docker:
+    compose:
+      # bootRun roda em apps/recon-api; o compose fica na raiz do monorepo.
+      file: ../../compose.yaml
+      lifecycle-management: start-only
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,modulith

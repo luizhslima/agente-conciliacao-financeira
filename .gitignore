@@ -1,0 +1,28 @@
+# Gradle
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+.kotlin/
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+bin/
+out/
+
+# SO
+.DS_Store
+Thumbs.db
+
+# Segredos e ambiente local
+.env
+.env.*
+!.env.example
+
+# Datasets gerados (regeneráveis via ./gradlew generateDevDataset / generateTestDataset).
+# O dataset de test será congelado e versionado na fase 3, quando o gerador estabilizar.
+evals/datasets/*/

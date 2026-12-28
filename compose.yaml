@@ -1,0 +1,37 @@
+# Infra local do ReconAgent.
+#   docker compose up -d                     -> Postgres + pgvector
+#   docker compose --profile llm up -d       -> + Ollama (fase 2)
+# Langfuse (observabilidade de LLM, fase 3) roda à parte: veja infra/langfuse/README.md.
+name: recon-agent
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: recon
+      POSTGRES_USER: recon
+      POSTGRES_PASSWORD: recon
+    labels:
+      org.springframework.boot.service-connection: postgres
+    ports:
+      # 5433 no host para não colidir com o Postgres interno do Langfuse (5432).
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U recon -d recon"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["llm"]
+    ports:
+      - "127.0.0.1:11434:11434"
+    volumes:
+      - ollama-data:/root/.ollama
+
+volumes:
+  postgres-data:
+  ollama-data:
